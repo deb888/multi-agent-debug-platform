@@ -1,0 +1,19 @@
+# Secrets — never commit.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Run outputs (generated per debug session)
+sessions/
+reports/
+
+# Misc
+node_modules/
+.DS_Store

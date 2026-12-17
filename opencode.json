@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cloudwatch": {
+        "command": [
+          "uvx",
+          "awslabs.cloudwatch-mcp-server@latest"
+        ],
+        "environment": {
+          "AWS_PROFILE": "{env:AWS_PROFILE}",
+          "AWS_REGION": "{env:AWS_REGION}"
+        },
+        "type": "local"
+      },
+      "databricks-sql": {
+        "headers": {
+          "Authorization": "Bearer {env:DATABRICKS_TOKEN}"
+        },
+        "oauth": false,
+        "type": "remote",
+        "url": "https://{env:DATABRICKS_WORKSPACE_HOST}/ai-gateway/mcp-services/system.ai.dbsql"
+      },
+      "jira": {
+        "command": [
+          "uvx",
+          "mcp-atlassian"
+        ],
+        "environment": {
+          "JIRA_API_TOKEN": "{env:JIRA_API_TOKEN}",
+          "JIRA_URL": "{env:JIRA_URL}",
+          "JIRA_USERNAME": "{env:JIRA_USERNAME}"
+        },
+        "type": "local"
+      },
+      "newrelic": {
+        "headers": {
+          "Api-Key": "{env:NEW_RELIC_API_KEY}"
+        },
+        "oauth": false,
+        "type": "remote",
+        "url": "{env:NEW_RELIC_MCP_URL}"
+      },
+      "postgres": {
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-postgres",
+          "{env:DATABASE_URL}"
+        ],
+        "type": "local"
+      }
+    }
+  }
+}

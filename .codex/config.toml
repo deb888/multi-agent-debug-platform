@@ -1,0 +1,34 @@
+# Codex CLI MCP config for the multi-agent debug platform.
+# Placeholders only — replace each YOUR-* value with the real one from .env.
+# Project-scoped file: Codex loads it only when this project is trusted.
+# Global alternative: ~/.codex/config.toml (same tables).
+# Add servers with: codex mcp add <name> --url <url>   (remote)
+#                    codex mcp add <name> -- <command>  (stdio)
+
+[mcp_servers.jira]
+command = "uvx"
+args = ["mcp-atlassian"]
+[mcp_servers.jira.env]
+JIRA_URL = "https://YOUR-COMPANY.atlassian.net"
+JIRA_USERNAME = "you@your-company.com"
+JIRA_API_TOKEN = "YOUR-JIRA-API-TOKEN"
+
+[mcp_servers.databricks_sql]
+url = "https://YOUR-DATABRICKS-WORKSPACE-HOST/ai-gateway/mcp-services/system.ai.dbsql"
+bearer_token_env_var = "DATABRICKS_TOKEN"
+
+[mcp_servers.newrelic]
+url = "https://mcp.newrelic.com/mcp/"
+[ mcp_servers.newrelic.env_http_headers ]
+"Api-Key" = "NEW_RELIC_API_KEY"
+
+[mcp_servers.cloudwatch]
+command = "uvx"
+args = ["awslabs.cloudwatch-mcp-server@latest"]
+[mcp_servers.cloudwatch.env]
+AWS_PROFILE = "YOUR-AWS-PROFILE"
+AWS_REGION = "YOUR-AWS-REGION"
+
+[mcp_servers.postgres]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly_user:YOUR-PASSWORD@YOUR-DB-HOST:5432/YOUR-DB"]

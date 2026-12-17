@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "cloudwatch": {
+      "args": [
+        "awslabs.cloudwatch-mcp-server@latest"
+      ],
+      "command": "uvx",
+      "env": {
+        "AWS_PROFILE": "${AWS_PROFILE}",
+        "AWS_REGION": "${AWS_REGION}"
+      },
+      "type": "stdio"
+    },
+    "databricks-sql": {
+      "headers": {
+        "Authorization": "Bearer ${DATABRICKS_TOKEN}"
+      },
+      "type": "http",
+      "url": "https://${DATABRICKS_WORKSPACE_HOST}/ai-gateway/mcp-services/system.ai.dbsql"
+    },
+    "jira": {
+      "args": [
+        "mcp-atlassian"
+      ],
+      "command": "uvx",
+      "env": {
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}",
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}"
+      },
+      "type": "stdio"
+    },
+    "newrelic": {
+      "headers": {
+        "Api-Key": "${NEW_RELIC_API_KEY}"
+      },
+      "type": "http",
+      "url": "${NEW_RELIC_MCP_URL}"
+    },
+    "postgres": {
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${DATABASE_URL}"
+      ],
+      "command": "npx",
+      "type": "stdio"
+    }
+  }
+}
