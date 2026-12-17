@@ -99,15 +99,44 @@ opencode mcp add jira -- uvx mcp-atlassian
 opencode mcp add newrelic --url https://mcp.newrelic.com/mcp/
 ```
 
-## The five MCP servers
+## The MCP servers
 
 | Server | What it does | Transport / run |
 |---|---|---|
+| **debug-tools** | The local FastMCP server — executes all six checks in one place (see below) | `python -m src.mcp_server` (this repo, stdio) |
 | **jira** | Read tickets, search with JQL, draft comments | `uvx mcp-atlassian` (community, MIT — not official Atlassian) |
 | **databricks-sql** | Run SQL on a warehouse, read-only by default | Hosted: `https://<host>/ai-gateway/mcp-services/system.ai.dbsql` — nothing to install |
 | **newrelic** | NRQL, logs, error groups, entity analysis | Hosted: `https://mcp.newrelic.com/mcp/` (EU: `mcp.eu.newrelic.com`, JP: `mcp.jp.newrelic.com`) |
 | **cloudwatch** | Log groups, Logs Insights, alarms, metrics | `uvx awslabs.cloudwatch-mcp-server@latest` (AWS Labs) |
 | **postgres** | Read-only SQL on the supporting DB (RDS) | `npx -y @modelcontextprotocol/server-postgres <DATABASE_URL>` |
+
+### The local FastMCP server (`src/mcp_server.py`)
+
+`debug-tools` is the server that actually **executes** the checks — a
+FastMCP Python file, not just a config entry. The agents prefer it; the
+five hosted/community servers above are the fallback when it is not
+running. Run it standalone to test it:
+
+```bash
+python -m src.mcp_server        # stdio transport (what the configs use)
+fastmcp run src/mcp_server.py   # same, via the FastMCP CLI
+```
+
+| Tool | What it executes |
+|---|---|
+| `get_jira_issue` | Jira REST API: summary, status, priority, description, comments |
+| `run_databricks_sql` | Databricks Statement Execution API, polled to completion; read-only SQL only |
+| `check_database` | Postgres, inside a `READ ONLY` transaction |
+| `get_ecs_logs` | ECS service → task definition log group → CloudWatch Logs Insights |
+| `get_lambda_logs` | `/aws/lambda/<name>` → CloudWatch Logs Insights |
+| `get_new_relic_logs` | NRQL via the NerdGraph GraphQL API |
+
+All six tools read their credentials from `.env` only, return evidence
+shaped JSON (source, query run, rows/events, counts), and refuse writes:
+SQL is allowlisted to read statements, Postgres is read-only by
+transaction, and the AWS tools only describe/get/list and run Logs
+Insights queries. Tests in `tests/test_mcp_server.py` drive the tools
+through the real MCP protocol with mocked APIs — no network, no creds.
 
 Details per server, including the tools each agent may call:
 
@@ -188,13 +217,14 @@ ALTER ROLE debug_readonly SET statement_timeout = '10s';
 .
 ├── AGENTS.md                  coordinator prompt (all three clients read this)
 ├── CLAUDE.md                  pointer to AGENTS.md (Claude Code entry point)
-├── .mcp.json                  Claude Code MCP config (5 servers)
-├── .codex/config.toml         Codex MCP config (same 5 servers)
-├── opencode.json              OpenCode MCP config (same 5 servers)
+├── .mcp.json                  Claude Code MCP config (6 servers)
+├── .codex/config.toml         Codex MCP config (same 6 servers)
+├── opencode.json              OpenCode MCP config (same 6 servers)
 ├── .env.example               every value you must supply (placeholders only)
 ├── src/
 │   ├── cli.py                 debug (bundle) + validate (read-only checks)
 │   ├── config.py              .env loading + per-env validation
+│   ├── mcp_server.py          FastMCP server: debug-tools (6 tools, executes the checks)
 │   ├── targets.py             ECS ARN/name vs Lambda parsing, log groups
 │   └── report.py              renders templates/debug-report.md
 ├── agents/                    one file per specialist (6 agents)

@@ -29,6 +29,22 @@ args = ["awslabs.cloudwatch-mcp-server@latest"]
 AWS_PROFILE = "YOUR-AWS-PROFILE"
 AWS_REGION = "YOUR-AWS-REGION"
 
+[mcp_servers.debug_tools]
+command = "python"
+args = ["-m", "src.mcp_server"]
+[mcp_servers.debug_tools.env]
+JIRA_URL = "https://YOUR-COMPANY.atlassian.net"
+JIRA_USERNAME = "you@your-company.com"
+JIRA_API_TOKEN = "YOUR-JIRA-API-TOKEN"
+DATABRICKS_WORKSPACE_HOST = "YOUR-DATABRICKS-WORKSPACE-HOST"
+DATABRICKS_TOKEN = "YOUR-DATABRICKS-TOKEN"
+DATABRICKS_WAREHOUSE_ID = "YOUR-WAREHOUSE-ID"
+NEW_RELIC_API_KEY = "NRAK-YOUR-NEW-RELIC-USER-API-KEY"
+NEW_RELIC_ACCOUNT_ID = "YOUR-NEW-RELIC-ACCOUNT-ID"
+DATABASE_URL = "postgresql://readonly_user:YOUR-PASSWORD@YOUR-DB-HOST:5432/YOUR-DB"
+AWS_PROFILE = "YOUR-AWS-PROFILE"
+AWS_REGION = "YOUR-AWS-REGION"
+
 [mcp_servers.postgres]
 command = "npx"
 args = ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly_user:YOUR-PASSWORD@YOUR-DB-HOST:5432/YOUR-DB"]

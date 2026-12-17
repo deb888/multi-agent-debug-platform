@@ -21,6 +21,27 @@
         "type": "remote",
         "url": "https://{env:DATABRICKS_WORKSPACE_HOST}/ai-gateway/mcp-services/system.ai.dbsql"
       },
+      "debug-tools": {
+        "command": [
+          "python",
+          "-m",
+          "src.mcp_server"
+        ],
+        "environment": {
+          "AWS_PROFILE": "{env:AWS_PROFILE}",
+          "AWS_REGION": "{env:AWS_REGION}",
+          "DATABASE_URL": "{env:DATABASE_URL}",
+          "DATABRICKS_TOKEN": "{env:DATABRICKS_TOKEN}",
+          "DATABRICKS_WAREHOUSE_ID": "{env:DATABRICKS_WAREHOUSE_ID}",
+          "DATABRICKS_WORKSPACE_HOST": "{env:DATABRICKS_WORKSPACE_HOST}",
+          "JIRA_API_TOKEN": "{env:JIRA_API_TOKEN}",
+          "JIRA_URL": "{env:JIRA_URL}",
+          "JIRA_USERNAME": "{env:JIRA_USERNAME}",
+          "NEW_RELIC_ACCOUNT_ID": "{env:NEW_RELIC_ACCOUNT_ID}",
+          "NEW_RELIC_API_KEY": "{env:NEW_RELIC_API_KEY}"
+        },
+        "type": "local"
+      },
       "jira": {
         "command": [
           "uvx",

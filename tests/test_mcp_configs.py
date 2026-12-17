@@ -1,4 +1,4 @@
-"""Tests for the three MCP configs: they parse and name the same 5 servers.
+"""Tests for the three MCP configs: they parse and name the same 6 servers.
 
 Also covers the CLI: debug bundle shape (mocked env, no AWS) and validate
 (mocked subprocess for aws sts).
@@ -16,7 +16,7 @@ from src.cli import build_bundle, cmd_validate
 from src.config import ConfigError
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_SERVERS = {"jira", "databricks-sql", "newrelic", "cloudwatch", "postgres"}
+EXPECTED_SERVERS = {"jira", "databricks-sql", "newrelic", "cloudwatch", "postgres", "debug-tools"}
 
 
 def _servers_from_mcp_json(path: Path) -> set[str]:

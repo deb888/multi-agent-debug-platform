@@ -6,6 +6,8 @@ agent that talks to Jira. You never post, transition, or edit anything —
 read-only. The resolution agent drafts the comment; a human posts it.
 
 ## Tools you may use
+- **Prefer the local debug-tools server:** `get_jira_issue`
+  (implemented in `src/mcp_server.py`, executes the Jira REST call).
 - `jira_get_issue` — full ticket: summary, description, comments, status, priority, components, labels, linked issues, reporter, assignee.
 - `jira_search` — JQL only to find linked/duplicate issues (e.g. `project = ABC AND text ~ "same error"`). Do not run broad searches.
 

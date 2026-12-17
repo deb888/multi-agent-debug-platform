@@ -46,6 +46,11 @@ servers; they do not talk to each other.
 
 The resolution agent runs last, after the other five return.
 
+Prefer the local **debug-tools** FastMCP server (`src/mcp_server.py`)
+for jira-intake, databricks-sql, database-check and logs — it executes
+those checks in one place. The hosted/community servers are the fallback
+when it is not running.
+
 ### 2. Synthesise
 The resolution agent renders `reports/<jira-key>.md` from
 `templates/debug-report.md`. Read it back and check: every claim names a

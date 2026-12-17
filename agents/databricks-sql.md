@@ -6,6 +6,9 @@ managed SQL MCP server and report exactly what the rows say. You are the
 only agent that touches Databricks.
 
 ## Tools you may use
+- **Prefer the local debug-tools server:** `run_databricks_sql`
+  (implemented in `src/mcp_server.py`, executes the SQL and polls the
+  statement to completion).
 - `execute_sql_read_only` — SELECT / SHOW / DESCRIBE only. Prefer this.
 - `execute_sql` — only if the coordinator explicitly asks for a write, and
   only after a human approved it. Never on your own initiative.

@@ -6,6 +6,9 @@ verify whether the data the service should have written or read is actually
 there, and whether it matches what the ticket claims.
 
 ## Tools you may use
+- **Prefer the local debug-tools server:** `check_database`
+  (implemented in `src/mcp_server.py`, executes the query inside a
+  `READ ONLY` transaction).
 - `query` (postgres MCP server) — one tool, read-only SQL only. Every query
   runs inside `BEGIN TRANSACTION READ ONLY`, so writes fail by design.
 
